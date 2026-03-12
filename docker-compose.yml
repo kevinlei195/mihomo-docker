@@ -1,0 +1,27 @@
+services:
+  mihomo:
+    build: .
+    container_name: mihomo
+    ports:
+      - "${MIHOMO_HTTP_PORT:-17891}:7891"
+      - "${MIHOMO_SOCKS_PORT:-17890}:7890"
+      - "${MIHOMO_API_PORT:-19090}:9090"
+      - "${MIHOMO_UI_PORT:-18080}:80"
+    volumes:
+      - ./config:/root/.config/mihomo
+      - mihomo-data:/data
+      - mihomo-logs:/var/log
+    environment:
+      - MIHOMO_SECRET=${MIHOMO_SECRET}
+    env_file:
+      - .env
+    restart: unless-stopped
+    networks:
+      - mihomo
+
+networks:
+  mihomo:
+
+volumes:
+  mihomo-data:
+  mihomo-logs:
